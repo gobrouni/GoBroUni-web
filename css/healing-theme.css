@@ -1,0 +1,69 @@
+/* healing-theme.css - 療癒區專屬色彩與小調整 */
+:root{
+  --healing-1:#a8e6cf; /* 淡綠 */
+  --healing-2:#f4e4c1; /* 米 */
+  --text-dark:#213f35;
+  --faq-max-width:900px;   /* FAQ 區塊專屬最大寬度，可調整 */
+  --muted-max-width:980px; /* muted 區塊專屬最大寬度，可按需修改 */
+}
+.hero{background:linear-gradient(180deg,var(--healing-1),rgba(244,228,193,0.05));color:var(--text-dark)}
+.hero .btn{background:var(--healing-1); color:#08301f}
+.card{border-left:6px solid var(--healing-1)}
+.site-footer{background:linear-gradient(90deg,rgba(168,230,207,0.06),rgba(244,228,193,0.03))}
+
+/* FAQ 區塊：改為使用全域 container 寬度，與其他 section 保持一致 */
+.faq.container{
+  /* 使用全域容器寬度（定義於 css/main.css 的 :root --container-width） */
+  max-width:var(--container-width);
+  margin-left:auto;
+  margin-right:auto;
+  /* 不覆寫 padding，讓它繼承 .container 的預設內距 */
+}
+
+@media (max-width:800px){
+  .faq.container{
+    max-width:100%;
+    /* 在行動裝置上仍保留容器內距由全域 .container 控制 */
+  }
+}
+
+/* 全局 muted 區塊（療癒頁面用）：覆寫 container 寬度以提升閱讀舒適度 */
+.muted.container{
+  /* 改為與全域 container 一致，使用 --container-width（定義於 css/main.css） */
+  max-width:var(--container-width);
+  margin-left:auto;
+  margin-right:auto;
+  /* 讓內距（padding）由全域 .container 控管，避免左右視覺不一致 */
+    padding: 3rem;
+}
+
+@media (max-width:800px){
+  .muted.container{
+    max-width:100%;
+    /* 在行動裝置上維持全域 .container 的內距表現 */
+  }
+}
+
+/* 將每個 section 的 .grid 強制為單欄排列，讓 .card 會出現在主要內容下方（桌面與行動皆適用）
+   這樣視覺上卡片不再固定在右側，而是以行內塊方式呈現，類似 RWD 後的排列。
+   若只想套用於特定區塊，可改用 .stack-card-grid 作為選擇器，並在 HTML 加上該 class。
+*/
+.section .grid{
+  grid-template-columns: 1fr !important;
+  grid-auto-flow: row;
+  align-items: start;
+}
+
+.section .grid .card{
+  justify-self: stretch;
+  width: 100%;
+  margin-top: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+}
+
+/* 如果你以後想只在窄螢幕下堆疊，而桌面仍保留左右排列，可以注釋掉上面規則，啟用下面這段：
+@media (max-width:900px){
+  .section .grid{ grid-template-columns:1fr; }
+  .section .grid .card{ width:100%; margin-top:1rem }
+}
+*/
