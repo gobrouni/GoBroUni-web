@@ -19,10 +19,11 @@ body{font-family: 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', Roboto, 
 .note{color:var(--muted);margin-bottom:1rem}
 .btn{display:inline-block;background:#4d96ff;color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none}
 .btn.outline{background:transparent;border:1px solid rgba(0,0,0,0.08);color:var(--text)}
-.section{padding:2.5rem 0;}
+/* .section{padding:2.5rem 0;} */
 .muted{background:rgba(0,0,0,0.02)}
 .grid{display:grid;grid-template-columns:1fr 320px;gap:1rem;align-items:start}
-.card{background:#fff;border-radius:8px;padding:1rem;border:1px solid rgba(0,0,0,0.04);box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.card{background:#fff;border-radius:8px;padding: 1rem;padding-right: 2rem;padding-left: 2rem;
+;border:1px solid rgba(0,0,0,0.04);box-shadow:0 6px 18px rgba(0,0,0,0.04)}
 .faq-item{margin-bottom:1rem}
 .small{color:var(--muted);font-size:.95rem}
 .site-footer{padding:1.5rem 0;background:#fafafa;border-top:1px solid rgba(0,0,0,0.04)}

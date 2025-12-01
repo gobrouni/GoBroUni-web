@@ -34,7 +34,8 @@
   margin-left:auto;
   margin-right:auto;
   /* 讓內距（padding）由全域 .container 控管，避免左右視覺不一致 */
-    padding: 3rem;
+  padding-right: 3rem;
+  padding-left: 3rem;
 }
 
 @media (max-width:800px){
